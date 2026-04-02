@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arya Gifts &amp; Stationery</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;family=Pacifico&amp;display=swap" rel="stylesheet">
+  <style>
+    * { scroll-behavior: smooth; }
+    html, body, .app-root { height: 100%; }
+    body { font-family: 'Nunito', sans-serif; background: #fff; overflow-x: hidden; }
+
+    /* NAV */
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #f472b6; transition: width 0.3s; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* HERO */
+    .hero-bg {
+      background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 30%, #ede9fe 60%, #dbeafe 100%);
+    }
+    .blob1 { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, #f9a8d4 0%, transparent 70%); top: -80px; right: -80px; opacity: 0.5; animation: float 6s ease-in-out infinite; }
+    .blob2 { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, #c4b5fd 0%, transparent 70%); bottom: 0; left: 20%; opacity: 0.4; animation: float 8s ease-in-out infinite reverse; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+
+    /* CATEGORY CARDS */
+    .cat-card { transition: transform 0.3s, box-shadow 0.3s; }
+    .cat-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .cat-img { transition: transform 0.4s; overflow: hidden; }
+    .cat-card:hover .cat-img-inner { transform: scale(1.07); }
+    .cat-img-inner { transition: transform 0.4s; }
+
+    /* GALLERY */
+    .gallery-item { transition: transform 0.3s, box-shadow 0.3s; }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: 0 12px 30px rgba(0,0,0,0.15); }
+
+    /* WHATSAPP BTN */
+    .wa-btn { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .wa-btn:hover { background: linear-gradient(135deg, #128c7e, #075e54); }
+
+    /* SECTION TITLES */
+    .section-pill { display: inline-block; padding: 4px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* MARQUEE */
+    .marquee-track { display: flex; animation: marquee 20s linear infinite; }
+    @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+    /* FOOTER */
+    .footer-bg { background: linear-gradient(135deg, #1e1b4b, #312e81); }
+
+    /* MOBILE NAV */
+    #mobile-nav { display: none; }
+    #mobile-nav.open { display: flex; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-root overflow-auto"><!-- ===== STICKY NAVBAR ===== -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background: rgba(255,255,255,0.92); backdrop-filter: blur(12px); box-shadow: 0 2px 20px rgba(0,0,0,0.06);">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"><!-- Logo --> <a href="#home" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-lg font-black" style="background: linear-gradient(135deg,#f472b6,#a78bfa);">
+       A
+      </div>
+      <div>
+       <div class="font-black text-base leading-tight" style="color:#1e1b4b; font-family:'Nunito',sans-serif;">
+        Arya Gifts
+       </div>
+       <div class="text-xs text-pink-400 font-semibold leading-tight">
+        &amp; Stationery
+       </div>
+      </div></a> <!-- Desktop Links -->
+     <div class="hidden md:flex items-center gap-6 text-sm font-700" style="font-weight:700;"><a href="#home" class="nav-link text-indigo-900 hover:text-pink-500 transition-colors">Home</a> <a href="#about" class="nav-link text-indigo-900 hover:text-pink-500 transition-colors">About</a> <a href="#categories" class="nav-link text-indigo-900 hover:text-pink-500 transition-colors">Categories</a> <a href="#gallery" class="nav-link text-indigo-900 hover:text-pink-500 transition-colors">Gallery</a> <a href="#contact" class="nav-link text-indigo-900 hover:text-pink-500 transition-colors">Contact</a>
+     </div><!-- CTA --> <a href="#contact" class="hidden md:inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-bold text-white transition-all hover:scale-105" style="background:linear-gradient(135deg,#f472b6,#a78bfa);"> <i data-lucide="map-pin" style="width:14px;height:14px;"></i> Find Us </a> <!-- Hamburger --> <button id="hamburger" class="md:hidden p-2 rounded-lg text-indigo-900" onclick="toggleMobileNav()"> <i data-lucide="menu" style="width:22px;height:22px;"></i> </button>
+    </div><!-- Mobile Nav -->
+    <div id="mobile-nav" class="flex-col gap-1 px-4 pb-4 md:hidden" style="background:rgba(255,255,255,0.97);"><a href="#home" onclick="toggleMobileNav()" class="block py-2 px-4 rounded-lg text-indigo-900 font-bold hover:bg-pink-50">Home</a> <a href="#about" onclick="toggleMobileNav()" class="block py-2 px-4 rounded-lg text-indigo-900 font-bold hover:bg-pink-50">About</a> <a href="#categories" onclick="toggleMobileNav()" class="block py-2 px-4 rounded-lg text-indigo-900 font-bold hover:bg-pink-50">Categories</a> <a href="#gallery" onclick="toggleMobileNav()" class="block py-2 px-4 rounded-lg text-indigo-900 font-bold hover:bg-pink-50">Gallery</a> <a href="#contact" onclick="toggleMobileNav()" class="block py-2 px-4 rounded-lg text-indigo-900 font-bold hover:bg-pink-50">Contact</a>
+    </div>
+   </nav><!-- ===== HERO ===== -->
+   <section id="home" class="hero-bg relative overflow-hidden" style="padding-top:80px;">
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+    <div class="max-w-6xl mx-auto px-4 py-20 md:py-28 relative z-10 flex flex-col md:flex-row items-center gap-12"><!-- Text -->
+     <div class="flex-1 text-center md:text-left">
+      <div class="section-pill bg-pink-100 text-pink-600 mb-4">
+       🎁 Welcome to Arya Gifts
+      </div>
+      <h1 id="hero-title" class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-4" style="color:#1e1b4b;">Perfect Gifts for<br><span style="background:linear-gradient(135deg,#f472b6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Every Occasion</span></h1>
+      <p id="hero-subtitle" class="text-lg text-indigo-700 font-semibold mb-8 max-w-md mx-auto md:mx-0">Gifts, Stationery, Toys, Accessories &amp; Printing Services</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start"><a href="#contact" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-105 transition-all" style="background:linear-gradient(135deg,#f472b6,#a78bfa);"> <i data-lucide="store" style="width:18px;height:18px;"></i> Visit Our Store </a> <a href="#categories" class="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-full font-bold text-base border-2 border-pink-300 text-pink-600 hover:bg-pink-50 transition-all"> Browse Categories <i data-lucide="chevron-right" style="width:16px;height:16px;"></i> </a>
+      </div><!-- Quick highlights -->
+      <div class="flex flex-wrap gap-3 mt-8 justify-center md:justify-start"><span class="flex items-center gap-1 bg-white/70 rounded-full px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm"><span>🎀</span> Gifts</span> <span class="flex items-center gap-1 bg-white/70 rounded-full px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm"><span>📚</span> Stationery</span> <span class="flex items-center gap-1 bg-white/70 rounded-full px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm"><span>🧸</span> Toys</span> <span class="flex items-center gap-1 bg-white/70 rounded-full px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm"><span>💄</span> Makeup</span> <span class="flex items-center gap-1 bg-white/70 rounded-full px-3 py-1 text-xs font-bold text-indigo-700 shadow-sm"><span>🖨️</span> Printing</span>
+      </div>
+     </div><!-- Hero Illustration -->
+     <div class="flex-1 flex justify-center items-center">
+      <div class="relative w-72 h-72 md:w-80 md:h-80"><!-- Main circle background -->
+       <div class="absolute inset-0 rounded-full" style="background:linear-gradient(135deg,#fce7f3,#ede9fe);"></div><!-- Floating gift boxes -->
+       <div class="absolute top-8 left-8 w-24 h-24 rounded-2xl shadow-xl flex items-center justify-center text-5xl bg-white/80" style="animation:float 5s ease-in-out infinite;">
+        🎁
+       </div>
+       <div class="absolute top-6 right-6 w-16 h-16 rounded-2xl shadow-lg flex items-center justify-center text-3xl bg-white/80" style="animation:float 7s ease-in-out infinite reverse;">
+        🌸
+       </div>
+       <div class="absolute bottom-12 left-10 w-14 h-14 rounded-2xl shadow-lg flex items-center justify-center text-2xl bg-white/80" style="animation:float 4s ease-in-out infinite;">
+        📝
+       </div>
+       <div class="absolute bottom-8 right-10 w-20 h-20 rounded-2xl shadow-xl flex items-center justify-center text-4xl bg-white/80" style="animation:float 6s ease-in-out infinite reverse;">
+        🧸
+       </div>
+       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full flex items-center justify-center text-4xl bg-white shadow-2xl" style="animation:float 3s ease-in-out infinite;">
+        💝
+       </div>
+      </div>
+     </div>
+    </div><!-- Marquee -->
+    <div class="w-full overflow-hidden py-3 mt-2" style="background:linear-gradient(135deg,#f472b6,#a78bfa);">
+     <div class="marquee-track whitespace-nowrap text-white text-sm font-bold gap-0"><span class="inline-block px-8">🎁 Gifts &amp; Showpieces</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">📚 Premium Stationery</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">🧸 Toys &amp; Games</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">💍 Women Accessories</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">💄 Makeup &amp; Beauty</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">🖨️ Printing Services</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">🎁 Gifts &amp; Showpieces</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">📚 Premium Stationery</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">🧸 Toys &amp; Games</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">💍 Women Accessories</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">💄 Makeup &amp; Beauty</span><span class="inline-block px-8">•</span> <span class="inline-block px-8">🖨️ Printing Services</span><span class="inline-block px-8">•</span>
+     </div>
+    </div>
+   </section><!-- ===== ABOUT US ===== -->
+   <section id="about" class="py-20 px-4" style="background:#fafafa;">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12"><!-- Illustration -->
+     <div class="flex-1 flex justify-center">
+      <div class="relative">
+       <div class="w-64 h-64 md:w-80 md:h-80 rounded-3xl flex items-center justify-center text-8xl shadow-2xl" style="background:linear-gradient(135deg,#fce7f3,#ede9fe);">
+        🏪
+       </div><!-- Badges -->
+       <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-lg px-4 py-2 font-bold text-indigo-700 text-sm flex items-center gap-2"><span class="text-yellow-400 text-lg">★</span> Family Owned
+       </div>
+       <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-lg px-4 py-2 font-bold text-pink-600 text-sm flex items-center gap-2"><span>🎀</span> Since 2010
+       </div>
+      </div>
+     </div><!-- Text -->
+     <div class="flex-1">
+      <div class="section-pill bg-purple-100 text-purple-600 mb-4">
+       💜 Our Story
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black text-indigo-900 mb-4 leading-tight">A Local Store, <span style="color:#f472b6;">Built with Love</span></h2>
+      <p class="text-indigo-700 text-base leading-relaxed mb-4">Arya Gifts &amp; Stationery started as a small family dream — to bring joy to every household in our community. Founded in 2010, we've grown from a tiny corner shop to a beloved local destination for gifts, stationery, toys, and more.</p>
+      <p class="text-indigo-700 text-base leading-relaxed mb-6">We believe that the perfect gift doesn't have to be expensive. Our mission is to offer a wide variety of beautiful, high-quality products at prices that everyone can afford. Whether you're looking for a birthday present, school supplies, or a special keepsake — we've got something for everyone.</p>
+      <div class="grid grid-cols-2 gap-4">
+       <div class="bg-white rounded-2xl p-4 shadow-sm border border-pink-100 text-center">
+        <div class="text-3xl font-black text-pink-500">
+         500+
+        </div>
+        <div class="text-xs font-bold text-indigo-600 mt-1">
+         Products Available
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-4 shadow-sm border border-purple-100 text-center">
+        <div class="text-3xl font-black text-purple-500">
+         14+
+        </div>
+        <div class="text-xs font-bold text-indigo-600 mt-1">
+         Years of Service
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 text-center">
+        <div class="text-3xl font-black text-blue-500">
+         6
+        </div>
+        <div class="text-xs font-bold text-indigo-600 mt-1">
+         Product Categories
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-4 shadow-sm border border-green-100 text-center">
+        <div class="text-3xl font-black text-green-500">
+         😊
+        </div>
+        <div class="text-xs font-bold text-indigo-600 mt-1">
+         Happy Customers
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ===== CATEGORIES ===== -->
+   <section id="categories" class="py-20 px-4" style="background:linear-gradient(180deg,#fff 0%,#fdf2f8 100%);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="section-pill bg-pink-100 text-pink-600 mb-3">
+       🛍️ What We Offer
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black text-indigo-900 mb-2">Browse Our <span style="color:#f472b6;">Categories</span></h2>
+      <p class="text-indigo-500 font-semibold">Everything you need, all in one place</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Category 1 -->
+      <div class="cat-card bg-white rounded-3xl overflow-hidden shadow-md cursor-default">
+       <div class="cat-img h-48 flex items-center justify-center" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">
+        <div class="cat-img-inner text-8xl">
+         🎁
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-black text-indigo-900 text-lg mb-1">Gifts &amp; Showpieces</h3>
+        <p class="text-indigo-500 text-sm font-semibold">Beautiful gifts &amp; decorative showpieces for every occasion</p>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="bg-pink-50 text-pink-500 rounded-full px-3 py-1 text-xs font-bold">Decor</span> <span class="bg-pink-50 text-pink-500 rounded-full px-3 py-1 text-xs font-bold">Hampers</span> <span class="bg-pink-50 text-pink-500 rounded-full px-3 py-1 text-xs font-bold">Keepsakes</span>
+        </div>
+       </div>
+      </div><!-- Category 2 -->
+      <div class="cat-card bg-white rounded-3xl overflow-hidden shadow-md cursor-default">
+       <div class="cat-img h-48 flex items-center justify-center" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+        <div class="cat-img-inner text-8xl">
+         📚
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-black text-indigo-900 text-lg mb-1">Stationery</h3>
+        <p class="text-indigo-500 text-sm font-semibold">Notebooks, pens, art supplies &amp; school essentials</p>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="bg-purple-50 text-purple-500 rounded-full px-3 py-1 text-xs font-bold">Notebooks</span> <span class="bg-purple-50 text-purple-500 rounded-full px-3 py-1 text-xs font-bold">Pens</span> <span class="bg-purple-50 text-purple-500 rounded-full px-3 py-1 text-xs font-bold">Art</span>
+        </div>
+       </div>
+      </div><!-- Category 3 -->
+      <div class="cat-card bg-white rounded-3xl overflow-hidden shadow-md cursor-default">
+       <div class="cat-img h-48 flex items-center justify-center" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">
+        <div class="cat-img-inner text-8xl">
+         🧸
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-black text-indigo-900 text-lg mb-1">Toys</h3>
+        <p class="text-indigo-500 text-sm font-semibold">Fun &amp; educational toys for children of all ages</p>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="bg-blue-50 text-blue-500 rounded-full px-3 py-1 text-xs font-bold">Soft Toys</span> <span class="bg-blue-50 text-blue-500 rounded-full px-3 py-1 text-xs font-bold">Games</span> <span class="bg-blue-50 text-blue-500 rounded-full px-3 py-1 text-xs font-bold">Kids</span>
+        </div>
+       </div>
+      </div><!-- Category 4 -->
+      <div class="cat-card bg-white rounded-3xl overflow-hidden shadow-md cursor-default">
+       <div class="cat-img h-48 flex items-center justify-center" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+        <div class="cat-img-inner text-8xl">
+         💍
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-black text-indigo-900 text-lg mb-1">Women Accessories</h3>
+        <p class="text-indigo-500 text-sm font-semibold">Jewellery, bags, hair accessories &amp; fashion items</p>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="bg-yellow-50 text-yellow-600 rounded-full px-3 py-1 text-xs font-bold">Jewellery</span> <span class="bg-yellow-50 text-yellow-600 rounded-full px-3 py-1 text-xs font-bold">Bags</span> <span class="bg-yellow-50 text-yellow-600 rounded-full px-3 py-1 text-xs font-bold">Hair</span>
+        </div>
+       </div>
+      </div><!-- Category 5 -->
+      <div class="cat-card bg-white rounded-3xl overflow-hidden shadow-md cursor-default">
+       <div class="cat-img h-48 flex items-center justify-center" style="background:linear-gradient(135deg,#fce7f3,#fda4af);">
+        <div class="cat-img-inner text-8xl">
+         💄
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-black text-indigo-900 text-lg mb-1">Makeup &amp; Beauty</h3>
+        <p class="text-indigo-500 text-sm font-semibold">Lipsticks, skincare, nail art &amp; beauty essentials</p>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="bg-red-50 text-red-400 rounded-full px-3 py-1 text-xs font-bold">Lipstick</span> <span class="bg-red-50 text-red-400 rounded-full px-3 py-1 text-xs font-bold">Skincare</span> <span class="bg-red-50 text-red-400 rounded-full px-3 py-1 text-xs font-bold">Nails</span>
+        </div>
+       </div>
+      </div><!-- Category 6 -->
+      <div class="cat-card bg-white rounded-3xl overflow-hidden shadow-md cursor-default">
+       <div class="cat-img h-48 flex items-center justify-center" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+        <div class="cat-img-inner text-8xl">
+         🖨️
+        </div>
+       </div>
+       <div class="p-5">
+        <h3 class="font-black text-indigo-900 text-lg mb-1">Printing Services</h3>
+        <p class="text-indigo-500 text-sm font-semibold">Custom printing on mugs, t-shirts, photos &amp; more</p>
+        <div class="mt-3 flex gap-2 flex-wrap"><span class="bg-green-50 text-green-600 rounded-full px-3 py-1 text-xs font-bold">Mugs</span> <span class="bg-green-50 text-green-600 rounded-full px-3 py-1 text-xs font-bold">T-Shirts</span> <span class="bg-green-50 text-green-600 rounded-full px-3 py-1 text-xs font-bold">Photos</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ===== WHY CHOOSE US ===== -->
+   <section class="py-16 px-4" style="background:linear-gradient(135deg,#1e1b4b,#312e81);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-10">
+      <h2 class="text-3xl font-black text-white mb-2">Why Choose <span style="color:#f9a8d4;">Arya Gifts?</span></h2>
+      <p class="text-indigo-300 font-semibold">We make gift shopping easy, fun and affordable</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+      <div class="bg-white/10 rounded-2xl p-5 text-center hover:bg-white/20 transition-all">
+       <div class="text-4xl mb-3">
+        💰
+       </div>
+       <div class="text-white font-bold text-sm">
+        Affordable Prices
+       </div>
+       <div class="text-indigo-300 text-xs mt-1">
+        Great quality without the high cost
+       </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 text-center hover:bg-white/20 transition-all">
+       <div class="text-4xl mb-3">
+        🌈
+       </div>
+       <div class="text-white font-bold text-sm">
+        Wide Variety
+       </div>
+       <div class="text-indigo-300 text-xs mt-1">
+        Hundreds of unique products
+       </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 text-center hover:bg-white/20 transition-all">
+       <div class="text-4xl mb-3">
+        🤝
+       </div>
+       <div class="text-white font-bold text-sm">
+        Friendly Staff
+       </div>
+       <div class="text-indigo-300 text-xs mt-1">
+        We help you find the perfect gift
+       </div>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-5 text-center hover:bg-white/20 transition-all">
+       <div class="text-4xl mb-3">
+        🎨
+       </div>
+       <div class="text-white font-bold text-sm">
+        Custom Printing
+       </div>
+       <div class="text-indigo-300 text-xs mt-1">
+        Personalize any gift your way
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ===== GALLERY ===== -->
+   <section id="gallery" class="py-20 px-4" style="background:#fff;">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="section-pill bg-blue-100 text-blue-600 mb-3">
+       📸 Our Store
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black text-indigo-900 mb-2">A Peek Inside <span style="color:#a78bfa;">Arya Gifts</span></h2>
+      <p class="text-indigo-500 font-semibold">Browse our collection at a glance</p>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"><!-- Gallery items as colorful emoji placeholders -->
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">
+       🎁
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);">
+       📚
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);">
+       🧸
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);">
+       🖨️
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+       💍
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#fce7f3,#fda4af);">
+       💄
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4);">
+       🌸
+      </div>
+      <div class="gallery-item rounded-2xl overflow-hidden aspect-square flex items-center justify-center text-6xl shadow-md cursor-default" style="background:linear-gradient(135deg,#fdf4ff,#f5d0fe);">
+       🎀
+      </div>
+     </div>
+     <p class="text-center text-indigo-400 text-sm font-semibold mt-6">📍 Visit our store to see the full collection in person!</p>
+    </div>
+   </section><!-- ===== CONTACT ===== -->
+   <section id="contact" class="py-20 px-4" style="background:linear-gradient(180deg,#fdf2f8 0%,#ede9fe 100%);">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="section-pill bg-green-100 text-green-600 mb-3">
+       📍 Find Us
+      </div>
+      <h2 class="text-3xl md:text-4xl font-black text-indigo-900 mb-2">Visit <span style="color:#f472b6;">Our Store</span></h2>
+      <p class="text-indigo-500 font-semibold">We'd love to see you in person!</p>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-2 gap-8"><!-- Contact Info -->
+      <div class="bg-white rounded-3xl p-8 shadow-lg">
+       <h3 class="font-black text-indigo-900 text-xl mb-6">Get in Touch</h3><!-- Phone -->
+       <div class="flex items-start gap-4 mb-5">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#f472b6,#a78bfa);"><i data-lucide="phone" style="width:18px;height:18px;color:white;"></i>
+        </div>
+        <div>
+         <div class="font-bold text-indigo-900 text-sm mb-1">
+          Phone
+         </div>
+         <div id="contact-phone" class="text-indigo-600 font-semibold">
+          +91 98765 43210
+         </div>
+        </div>
+       </div><!-- WhatsApp --> <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="wa-btn flex items-center gap-3 px-5 py-3 rounded-2xl text-white font-bold text-sm mb-5 w-fit hover:scale-105 transition-all">
+        <svg width="20" height="20" viewbox="0 0 24 24" fill="white">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg> Chat on WhatsApp </a> <!-- Address -->
+       <div class="flex items-start gap-4 mb-5">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#60a5fa,#a78bfa);"><i data-lucide="map-pin" style="width:18px;height:18px;color:white;"></i>
+        </div>
+        <div>
+         <div class="font-bold text-indigo-900 text-sm mb-1">
+          Address
+         </div>
+         <div id="contact-address" class="text-indigo-600 font-semibold">
+          123, Main Market, Your City – 400001
+         </div>
+        </div>
+       </div><!-- Hours -->
+       <div class="flex items-start gap-4">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#34d399,#059669);"><i data-lucide="clock" style="width:18px;height:18px;color:white;"></i>
+        </div>
+        <div>
+         <div class="font-bold text-indigo-900 text-sm mb-1">
+          Opening Hours
+         </div>
+         <div id="contact-hours" class="text-indigo-600 font-semibold">
+          Mon–Sat: 10:00 AM – 8:30 PM
+         </div>
+         <div class="text-indigo-400 text-xs mt-1 font-semibold">
+          Sunday: 11:00 AM – 6:00 PM
+         </div>
+        </div>
+       </div>
+      </div><!-- Map Placeholder -->
+      <div class="bg-white rounded-3xl overflow-hidden shadow-lg">
+       <div class="h-full min-h-64 flex flex-col items-center justify-center p-8 text-center" style="background:linear-gradient(135deg,#ede9fe,#dbeafe);">
+        <div class="text-7xl mb-4">
+         🗺️
+        </div>
+        <h4 class="font-black text-indigo-900 text-lg mb-2">Find Us on the Map</h4>
+        <p class="text-indigo-500 text-sm font-semibold mb-4">123, Main Market, Your City – 400001<br>
+         Near City Center, Ground Floor</p><a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2 rounded-full text-white text-sm font-bold hover:scale-105 transition-all" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);"> <i data-lucide="navigation" style="width:14px;height:14px;"></i> Open in Google Maps </a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- ===== FOOTER ===== -->
+   <footer class="footer-bg pt-14 pb-6 px-4">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10"><!-- Brand -->
+      <div>
+       <div class="flex items-center gap-2 mb-3">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-lg font-black" style="background:linear-gradient(135deg,#f472b6,#a78bfa);">
+         A
+        </div>
+        <div>
+         <div class="font-black text-white text-lg leading-tight">
+          Arya Gifts
+         </div>
+         <div class="text-pink-300 text-xs font-semibold leading-tight">
+          &amp; Stationery
+         </div>
+        </div>
+       </div>
+       <p class="text-indigo-300 text-sm font-semibold leading-relaxed mb-4">Making Every Occasion Special 🎀<br>
+        Your neighbourhood gift &amp; stationery store.</p><!-- Social Icons -->
+       <div class="flex gap-3"><a href="#" class="w-9 h-9 bg-white/10 hover:bg-pink-500 rounded-xl flex items-center justify-center transition-all"> <i data-lucide="instagram" style="width:16px;height:16px;color:white;"></i> </a> <a href="#" class="w-9 h-9 bg-white/10 hover:bg-blue-500 rounded-xl flex items-center justify-center transition-all"> <i data-lucide="facebook" style="width:16px;height:16px;color:white;"></i> </a> <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="w-9 h-9 bg-white/10 hover:bg-green-500 rounded-xl flex items-center justify-center transition-all">
+         <svg width="16" height="16" viewbox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+         </svg></a> <a href="#" class="w-9 h-9 bg-white/10 hover:bg-red-500 rounded-xl flex items-center justify-center transition-all"> <i data-lucide="youtube" style="width:16px;height:16px;color:white;"></i> </a>
+       </div>
+      </div><!-- Quick Links -->
+      <div>
+       <h4 class="text-white font-black mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+       <ul class="space-y-2">
+        <li><a href="#home" class="text-indigo-300 hover:text-pink-300 text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" style="width:12px;height:12px;"></i> Home</a></li>
+        <li><a href="#about" class="text-indigo-300 hover:text-pink-300 text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" style="width:12px;height:12px;"></i> About Us</a></li>
+        <li><a href="#categories" class="text-indigo-300 hover:text-pink-300 text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" style="width:12px;height:12px;"></i> Categories</a></li>
+        <li><a href="#gallery" class="text-indigo-300 hover:text-pink-300 text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" style="width:12px;height:12px;"></i> Gallery</a></li>
+        <li><a href="#contact" class="text-indigo-300 hover:text-pink-300 text-sm font-semibold transition-colors flex items-center gap-2"><i data-lucide="chevron-right" style="width:12px;height:12px;"></i> Contact</a></li>
+       </ul>
+      </div><!-- Categories -->
+      <div>
+       <h4 class="text-white font-black mb-4 text-sm uppercase tracking-wider">Our Products</h4>
+       <ul class="space-y-2">
+        <li class="text-indigo-300 text-sm font-semibold flex items-center gap-2"><span>🎁</span> Gifts &amp; Showpieces</li>
+        <li class="text-indigo-300 text-sm font-semibold flex items-center gap-2"><span>📚</span> Stationery</li>
+        <li class="text-indigo-300 text-sm font-semibold flex items-center gap-2"><span>🧸</span> Toys</li>
+        <li class="text-indigo-300 text-sm font-semibold flex items-center gap-2"><span>💍</span> Women Accessories</li>
+        <li class="text-indigo-300 text-sm font-semibold flex items-center gap-2"><span>💄</span> Makeup</li>
+        <li class="text-indigo-300 text-sm font-semibold flex items-center gap-2"><span>🖨️</span> Printing Services</li>
+       </ul>
+      </div>
+     </div><!-- Bottom bar -->
+     <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+      <p class="text-indigo-400 text-xs font-semibold text-center">© 2024 Arya Gifts &amp; Stationery. All rights reserved.</p>
+      <p class="text-pink-300 text-xs font-bold text-center">✨ Making Every Occasion Special ✨</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+  lucide.createIcons();
+
+  // Mobile nav toggle
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('open');
+  }
+
+  // SDK init
+  const defaultConfig = {
+    hero_title: "Perfect Gifts for Every Occasion",
+    hero_subtitle: "Gifts, Stationery, Toys, Accessories & Printing Services",
+    shop_phone: "+91 98765 43210",
+    shop_address: "123, Main Market, Your City – 400001",
+    opening_hours: "Mon–Sat: 10:00 AM – 8:30 PM"
+  };
+
+  window.elementSdk && window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const get = (key) => config[key] || defaultConfig[key];
+
+      // Hero
+      const titleEl = document.getElementById('hero-title');
+      if (titleEl) {
+        titleEl.innerHTML = get('hero_title').replace(' for', '<br/>for').replace('for', 'for <span style="background:linear-gradient(135deg,#f472b6,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">');
+        // Simpler approach:
+        titleEl.textContent = get('hero_title');
+        titleEl.style.background = 'linear-gradient(135deg,#1e1b4b,#f472b6)';
+        titleEl.style.webkitBackgroundClip = 'text';
+        titleEl.style.webkitTextFillColor = 'transparent';
+        titleEl.style.backgroundClip = 'text';
+      }
+      const subEl = document.getElementById('hero-subtitle');
+      if (subEl) subEl.textContent = get('hero_subtitle');
+
+      // Contact
+      const phoneEl = document.getElementById('contact-phone');
+      if (phoneEl) phoneEl.textContent = get('shop_phone');
+      const addressEl = document.getElementById('contact-address');
+      if (addressEl) addressEl.textContent = get('shop_address');
+      const hoursEl = document.getElementById('contact-hours');
+      if (hoursEl) hoursEl.textContent = get('opening_hours');
+    },
+    mapToCapabilities: (config) => ({
+      recolorables: [],
+      borderables: [],
+      fontEditable: undefined,
+      fontSizeable: undefined
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['hero_title', config.hero_title || defaultConfig.hero_title],
+      ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ['shop_phone', config.shop_phone || defaultConfig.shop_phone],
+      ['shop_address', config.shop_address || defaultConfig.shop_address],
+      ['opening_hours', config.opening_hours || defaultConfig.opening_hours],
+    ])
+  });
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e17c3b954f4c6ab',t:'MTc3NDM3NzIxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
